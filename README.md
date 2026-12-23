@@ -78,10 +78,10 @@ photo* of your camera and your phone. No YAML needed.
 - SpyPoint has no official public API. If SpyPoint changes something, the
   integration may stop working until it is updated.
 
-## Person detection and photo archive
+## Person and vehicle detection and photo archive
 
 The original setup of this project, a script that runs outside Home Assistant,
-is still available. It can alert you only when a **person** is on the photo and
+is still available. It can alert you only when a **person** or a **vehicle** is on the photo and
 keeps every photo as a file. It takes considerably more work to set up:
 [manual setup](docs/manual-setup.md).
 

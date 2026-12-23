@@ -11,9 +11,10 @@ Pflegt zusätzlich einen Unterordner "latest" mit den 7 neuesten Fotos unter
 festen Dateinamen (latest_1.jpg = neuestes ... latest_7.jpg), damit feste
 local_file-Kamera-Entities in Home Assistant darauf zeigen können.
 
-Optional: Personen-Erkennung. Liegt spypoint_personen.py neben diesem Script
+Optional: Personen- und Fahrzeug-Erkennung. Liegt spypoint_personen.py neben diesem Script
 und ist das YOLO-Modell vorhanden, wird jedes neue Foto lokal auf Menschen
-geprüft; Treffer werden zusätzlich nach "personen/" kopiert. Fehlt das Modul
+und Fahrzeuge geprüft; Treffer werden zusätzlich nach "personen/" bzw.
+"fahrzeuge/" kopiert. Fehlt das Modul
 oder das Modell, läuft der Download ganz normal weiter.
 
 Gedacht zum Ausführen per Cronjob (z.B. alle 30 Minuten). Die Benachrichtigung
@@ -65,8 +66,12 @@ DOWNLOADED_LOG = DOWNLOAD_DIR / ".downloaded.json"
 LOG_FILE = DOWNLOAD_DIR / "spypoint_download.log"
 
 # Fotos, auf denen die KI einen Menschen erkennt, landen zusaetzlich hier.
-# Nur dieser Ordner loest in Home Assistant eine Push-Warnung aus (Diebstahlschutz).
+# Nur dieser Ordner und FAHRZEUGE_DIR loesen in Home Assistant eine Push-Warnung
+# aus (Diebstahlschutz).
 PERSONEN_DIR = DOWNLOAD_DIR / "personen"
+
+# Dasselbe fuer Fotos mit einem Fahrzeug, aber ohne erkennbaren Menschen.
+FAHRZEUGE_DIR = DOWNLOAD_DIR / "fahrzeuge"
 
 # ---------------------------------------------------------------------------
 # Logging
@@ -158,30 +163,34 @@ def update_latest(log: logging.Logger) -> None:
     log.info("Latest-Ordner aktualisiert (%d von %d Plätzen befüllt).", min(len(newest), LATEST_COUNT), LATEST_COUNT)
 
 
-def check_personen(new_files: list, log: logging.Logger) -> None:
-    """Prueft neu heruntergeladene Fotos auf Menschen (lokale KI, siehe
-    spypoint_personen.py) und kopiert Treffer nach PERSONEN_DIR. Fehler hier
-    duerfen den Download nie stoppen."""
+def check_erkennung(new_files: list, log: logging.Logger) -> None:
+    """Prueft neu heruntergeladene Fotos auf Menschen und Fahrzeuge (lokale KI,
+    siehe spypoint_personen.py) und kopiert Treffer nach PERSONEN_DIR bzw.
+    FAHRZEUGE_DIR. Fehler hier duerfen den Download nie stoppen."""
     if not new_files:
         return
     try:
         sys.path.insert(0, str(Path(__file__).resolve().parent))
         import spypoint_personen
     except Exception as e:
-        log.error("Personen-Erkennung nicht verfuegbar: %s", e)
+        log.error("Erkennung nicht verfuegbar: %s", e)
         return
-    PERSONEN_DIR.mkdir(parents=True, exist_ok=True)
+    ziele = {"person": PERSONEN_DIR, "fahrzeug": FAHRZEUGE_DIR}
+    for ordner in ziele.values():
+        ordner.mkdir(parents=True, exist_ok=True)
     for path in new_files:
         try:
-            conf = spypoint_personen.person_confidence(path)
+            person, fahrzeug = spypoint_personen.confidences(path)
+            treffer = spypoint_personen.classify(person, fahrzeug)
+            if treffer:
+                shutil.copy2(path, ziele[treffer] / path.name)
         except Exception as e:
-            log.error("Personen-Erkennung fehlgeschlagen fuer %s: %s", path.name, e)
+            log.error("Erkennung fehlgeschlagen fuer %s: %s", path.name, e)
             continue
-        if conf >= spypoint_personen.MIN_CONFIDENCE:
-            shutil.copy2(path, PERSONEN_DIR / path.name)
-            log.warning("PERSON erkannt (%.2f): %s", conf, path.name)
+        if treffer:
+            log.warning("%s erkannt (Person %.2f, Fahrzeug %.2f): %s", treffer.upper(), person, fahrzeug, path.name)
         else:
-            log.info("Keine Person (%.2f): %s", conf, path.name)
+            log.info("Kein Treffer (Person %.2f, Fahrzeug %.2f): %s", person, fahrzeug, path.name)
 
 
 def main() -> int:
@@ -251,7 +260,7 @@ def main() -> int:
 
     save_downloaded(downloaded)
 
-    check_personen(new_files, log)
+    check_erkennung(new_files, log)
 
     # "latest"-Ordner erst NACH dem Download-Durchlauf aktualisieren, damit
     # er immer die tatsächlich neuesten 7 Fotos enthält.
