@@ -4,17 +4,19 @@ Thanks for taking a look. This project scratched one person's itch - getting Spy
 
 ## Before you open an issue
 
-Most problems with this project fall into a handful of categories, and the README already covers several of them. Please skim the **Known pitfalls** section first - the silent cron failure and the expiring photo URLs in particular have bitten people before.
+If you use the **integration**, please read "Good to know" in the README first. If you use the **manual setup** with the script, skim the **Known pitfalls** in [docs/manual-setup.md](docs/manual-setup.md) - the silent cron failure and the expiring photo URLs in particular have bitten people before.
 
 ## What to include in a bug report
 
-This project touches four moving parts (SpyPoint's cloud, a Python script, cron, and Home Assistant), so a report without context is hard to act on. Please include:
+A report without context is hard to act on. Please include:
+
+- **Whether you use the integration or the manual setup** with the script
 
 - **Home Assistant version** and how it runs (Docker, HAOS, supervised, core)
 - **Your SpyPoint camera model** - the API behaves differently across models
-- **Where the script runs** (same host as HA, separate machine) and how the photo folder reaches Home Assistant
+- **Manual setup only: where the script runs** (same host as HA, separate machine) and how the photo folder reaches Home Assistant
 - **What you expected and what happened instead**
-- **Relevant output**: the script's output when run by hand, and anything from journalctl -u cron if the problem is with scheduling
+- **Relevant output**: for the integration, the lines with `spypoint_photos` from Settings → System → Logs; for the manual setup, the script's output when run by hand, and anything from journalctl -u cron if the problem is with scheduling
 
 Please remove your SpyPoint username, password and any photo URLs before pasting logs. Photo URLs contain signed access tokens.
 
@@ -33,10 +35,10 @@ A few things that help:
 
 If you are looking for something to work on:
 
-- Support for more than one camera on the same account
-- A cleaner way to handle the photo retention (right now old files simply accumulate)
+- Photos of cameras that others share with you (integration)
+- An optional photo archive for the integration
+- A cleaner way to handle the photo retention in the script (right now old files simply accumulate)
 - Making the script survive a SpyPoint API change more gracefully instead of failing silently
-- Documentation for Home Assistant OS installs, where the Docker volume approach does not apply
 
 ## Code of conduct
 
