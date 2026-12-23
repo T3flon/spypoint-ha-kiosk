@@ -1,4 +1,4 @@
-"""Set up SpyPoint Photos in the user interface."""
+"""Set up SpyPoint Kiosk in the user interface."""
 
 from __future__ import annotations
 

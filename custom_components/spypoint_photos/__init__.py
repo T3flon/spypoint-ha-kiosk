@@ -13,7 +13,7 @@ PLATFORMS = [Platform.IMAGE]
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: SpypointConfigEntry) -> bool:
-    """Set up SpyPoint Photos from a config entry."""
+    """Set up SpyPoint Kiosk from a config entry."""
     coordinator = SpypointCoordinator(hass, entry)
     await coordinator.async_config_entry_first_refresh()
     entry.runtime_data = coordinator

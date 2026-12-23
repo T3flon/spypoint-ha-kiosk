@@ -1,6 +1,6 @@
 {
   "domain": "spypoint_photos",
-  "name": "SpyPoint Photos",
+  "name": "SpyPoint Kiosk",
   "codeowners": ["@T3flon"],
   "config_flow": true,
   "documentation": "https://github.com/T3flon/spypoint-ha-kiosk",
@@ -8,5 +8,5 @@
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/T3flon/spypoint-ha-kiosk/issues",
   "requirements": [],
-  "version": "2.0.1"
+  "version": "2.0.2"
 }

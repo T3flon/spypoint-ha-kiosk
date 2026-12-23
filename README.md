@@ -1,4 +1,4 @@
-# SpyPoint Photos for Home Assistant
+# SpyPoint Kiosk for Home Assistant
 
 See the latest photos of your SpyPoint cellular trail camera in Home
 Assistant, and get a push notification with the picture whenever a new one
@@ -31,9 +31,9 @@ That's it. Each camera appears as a device with its latest 7 photos.
 
 - In HACS, open the three-dot menu → **Custom repositories**, add
   `https://github.com/T3flon/spypoint-ha-kiosk` with the type **Integration**,
-  then search for *SpyPoint Photos* and download it. Restart Home Assistant.
+  then search for *SpyPoint Kiosk* and download it. Restart Home Assistant.
 - Go to **Settings → Devices & services → Add integration** and search for
-  *SpyPoint Photos*.
+  *SpyPoint Kiosk*.
 - Without HACS: copy the folder `custom_components/spypoint_photos` into the
   `custom_components` folder of your Home Assistant configuration and restart.
 
@@ -41,7 +41,7 @@ That's it. Each camera appears as a device with its latest 7 photos.
 
 ## Put the photos on a dashboard
 
-Open **Settings → Devices & services → SpyPoint Photos**, select your camera
+Open **Settings → Devices & services → SpyPoint Kiosk**, select your camera
 and choose **Add to dashboard**.
 
 For the layout in the screenshot (one large photo, smaller ones below), copy
@@ -58,7 +58,7 @@ photo* of your camera and your phone. No YAML needed.
 
 ## Settings
 
-**Settings → Devices & services → SpyPoint Photos → Configure**:
+**Settings → Devices & services → SpyPoint Kiosk → Configure**:
 
 | Setting | Default | Range |
 |---|---|---|

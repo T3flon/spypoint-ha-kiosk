@@ -1,4 +1,4 @@
-"""Constants for the SpyPoint Photos integration."""
+"""Constants for the SpyPoint Kiosk integration."""
 
 import logging
 
