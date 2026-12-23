@@ -2,7 +2,7 @@
 
 > **Most people don't need this.** The [integration](../README.md) shows your
 > photos without a script, cron job or Docker mount. Use this setup only if you
-> want **person detection** or want to keep **every photo as a file** on disk.
+> want **person and vehicle detection** or want to keep **every photo as a file** on disk.
 
 ## Architecture
 
@@ -21,9 +21,9 @@ Docker volume mount  →  /media/spypoint  inside the HA container
       └─ automation  →  push notification with photo attached
 
 optional: spypoint_personen.py (YOLO11n, ONNX, CPU-only)
-      │  checks every NEW photo for people
+      │  checks every NEW photo for people and vehicles
       ▼
-copies hits to  spypoint-photos/personen/  →  separate "person" alert
+copies hits to  spypoint-photos/personen/ or fahrzeuge/  →  separate alert
 ```
 
 ## Prerequisites
@@ -166,10 +166,10 @@ key in `configuration.yaml`), you can't just drop in a YAML file.
 Create a new view in the UI, then use its three-dot menu →
 **"Edit in YAML"** and paste the section content in.
 
-## 6. Optional: person detection (theft protection)
+## 6. Optional: person and vehicle detection (theft protection)
 
 A trail camera mostly photographs animals, grass and moving branches. If
-you only want to be alerted when a **person** shows up, the downloader can
+you only want to be alerted when a **person** or a **vehicle** shows up, the downloader can
 run a small object-detection model on every new photo — entirely locally,
 no cloud service, no PyTorch at runtime.
 
@@ -177,13 +177,15 @@ How it works:
 
 - [`spypoint_personen.py`](../spypoint_personen.py) loads
   [YOLO11n](https://docs.ultralytics.com/models/yolo11/) exported to ONNX
-  (~10 MB) with `onnxruntime` and returns the highest "person" confidence
-  for a photo.
+  (~10 MB) with `onnxruntime` and returns the highest confidence for
+  "person" and for "vehicle" (car, motorcycle, bus, truck).
 - `spypoint_download.py` calls it for each **newly downloaded** photo (old
   photos are never re-checked). Photos at or above `MIN_CONFIDENCE`
   (default `0.30`) are additionally copied to `spypoint-photos/personen/`.
+  Photos with a vehicle but no person (`MIN_VEHICLE_CONFIDENCE`, default
+  `0.60`) go to `spypoint-photos/fahrzeuge/`, so you get one alert per photo.
 - [`examples/automation-person-alert.yaml`](../examples/automation-person-alert.yaml)
-  only fires for files in that `personen/` folder.
+  only fires for files in those two folders.
 - If the module, the model or one of its libraries is missing, the
   downloader logs an error and keeps downloading as usual.
 
@@ -220,10 +222,16 @@ How it works:
    ~/spypoint-env/bin/python3 ~/spypoint_personen.py ~/spypoint-photos/*.jpg
    ```
 
-   Each line shows `PERSON` or `------`, the confidence and the filename.
-   Adjust `MIN_CONFIDENCE` in `spypoint_personen.py` if needed — on the
+   Each line shows `PERSON`, `FAHRZEUG` (vehicle) or `--------`, both
+   confidences and the filename. Adjust `MIN_CONFIDENCE` or
+   `MIN_VEHICLE_CONFIDENCE` in `spypoint_personen.py` if needed — on the
    83 test photos this was tuned with, people scored ≥ 0.32 and empty
-   scenes ≤ 0.11.
+   scenes ≤ 0.11. The vehicle threshold has only been checked on a handful
+   of photos so far (car 0.78, no vehicle ≤ 0.12).
+
+**Updating from an older version:** replace `spypoint_personen.py` **and**
+`spypoint_download.py` together, and update the condition in your automation
+so that it also accepts `/fahrzeuge/`. The model file stays the same.
 
 5. Import [`examples/automation-person-alert.yaml`](../examples/automation-person-alert.yaml)
    (instead of, or alongside, the "every new photo" automation).
