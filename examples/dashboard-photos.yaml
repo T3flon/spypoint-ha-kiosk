@@ -1,8 +1,8 @@
-# The dashboard view from the screenshot, for the SpyPoint Photos integration.
+# The dashboard view from the screenshot, for the SpyPoint Kiosk integration.
 #
 # Create a new view (type "Sections"), open its three-dot menu -> "Edit in YAML"
 # and paste this. Replace the entity IDs with yours: Settings -> Devices &
-# services -> SpyPoint Photos -> Entities. They depend on your camera's name and
+# services -> SpyPoint Kiosk -> Entities. They depend on your camera's name and
 # language (German: image.CAMERA_neuestes_foto, image.CAMERA_foto_2, ...).
 
 type: sections
