@@ -183,7 +183,7 @@ How it works:
   photos are never re-checked). Photos at or above `MIN_CONFIDENCE`
   (default `0.30`) are additionally copied to `spypoint-photos/personen/`.
   Photos with a vehicle but no person (`MIN_VEHICLE_CONFIDENCE`, default
-  `0.30`) go to `spypoint-photos/fahrzeuge/`, so you get one alert per photo.
+  `0.60`) go to `spypoint-photos/fahrzeuge/`, so you get one alert per photo.
 - [`examples/automation-person-alert.yaml`](../examples/automation-person-alert.yaml)
   only fires for files in those two folders.
 - If the module, the model or one of its libraries is missing, the

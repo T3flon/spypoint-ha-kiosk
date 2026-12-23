@@ -34,7 +34,7 @@ MIN_CONFIDENCE = 0.30     # ab dieser Sicherheit gilt es als Person (getestet an
 # COCO-Klassen: 2 = Auto, 3 = Motorrad, 5 = Bus, 7 = LKW. "Zug" (6) fehlt mit
 # Absicht: Bienenkaesten werden oft faelschlich als Zug erkannt.
 VEHICLE_CLASSES = (2, 3, 5, 7)
-MIN_VEHICLE_CONFIDENCE = 0.30
+MIN_VEHICLE_CONFIDENCE = 0.60   # getestet an 191 Fotos: Autos >= 0.78, leere Bilder <= 0.43
 
 _session = None
 
