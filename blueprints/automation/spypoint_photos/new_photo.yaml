@@ -1,0 +1,62 @@
+blueprint:
+  name: SpyPoint - new photo notification
+  description: >-
+    Sends a push notification with the picture to your phone whenever a
+    SpyPoint camera has a new photo. / Schickt eine Push-Nachricht mit Bild
+    aufs Handy, sobald eine SpyPoint-Kamera ein neues Foto hat.
+  domain: automation
+  source_url: https://github.com/T3flon/spypoint-ha-kiosk/blob/main/blueprints/automation/spypoint_photos/new_photo.yaml
+  input:
+    photo:
+      name: Latest photo / Neuestes Foto
+      description: >-
+        The "Latest photo" entity of one or more cameras. / Die Entität
+        "Neuestes Foto" einer oder mehrerer Kameras.
+      selector:
+        entity:
+          multiple: true
+          filter:
+            - integration: spypoint_photos
+              domain: image
+    phone:
+      name: Phone / Handy
+      description: >-
+        A device with the Home Assistant app. / Ein Gerät mit der
+        Home-Assistant-App.
+      selector:
+        device:
+          filter:
+            - integration: mobile_app
+    message:
+      name: Message / Nachricht
+      default: New photo / Neues Foto
+      selector:
+        text:
+
+mode: queued
+max: 10
+
+triggers:
+  - trigger: state
+    entity_id: !input photo
+
+conditions:
+  # Only a newer photo counts - not a restart of Home Assistant and not an
+  # older photo moving up because the latest one was deleted.
+  - condition: template
+    value_template: >-
+      {% set new = as_datetime(trigger.to_state.state, none) if trigger.to_state else none %}
+      {% set old = trigger.from_state.state if trigger.from_state else 'unavailable' %}
+      {{ new is not none and old != 'unavailable'
+         and (old == 'unknown' or as_datetime(old, new) < new) }}
+
+actions:
+  - domain: mobile_app
+    type: notify
+    device_id: !input phone
+    title: >-
+      {{ device_attr(trigger.entity_id, 'name_by_user')
+         or device_attr(trigger.entity_id, 'name') }}
+    message: !input message
+    data:
+      image: "/api/image_proxy/{{ trigger.entity_id }}"

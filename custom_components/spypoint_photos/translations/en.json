@@ -1,0 +1,51 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "SpyPoint account",
+        "description": "Sign in with the same email and password as in the SpyPoint app. Your cameras and their photos are added automatically.",
+        "data": {
+          "username": "Email",
+          "password": "Password"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Sign in again",
+        "description": "SpyPoint rejected the stored password for {username}. Enter the current password.",
+        "data": {
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not connect to SpyPoint. Try again later.",
+      "invalid_auth": "Wrong email or password.",
+      "no_cameras": "No camera was found in this SpyPoint account. Cameras that others share with you are not supported."
+    },
+    "abort": {
+      "already_configured": "This SpyPoint account is already set up.",
+      "reauth_successful": "Signed in again successfully."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Photo settings",
+        "data": {
+          "photo_count": "Number of photos per camera",
+          "scan_interval": "Look for new photos every"
+        }
+      }
+    }
+  },
+  "entity": {
+    "image": {
+      "latest_photo": {
+        "name": "Latest photo"
+      },
+      "photo": {
+        "name": "Photo {number}"
+      }
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "SpyPoint-Konto",
+        "description": "Melde dich mit derselben E-Mail-Adresse und demselben Passwort an wie in der SpyPoint-App. Deine Kameras und ihre Fotos werden automatisch hinzugefügt.",
+        "data": {
+          "username": "E-Mail-Adresse",
+          "password": "Passwort"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Erneut anmelden",
+        "description": "SpyPoint hat das gespeicherte Passwort für {username} abgelehnt. Gib das aktuelle Passwort ein.",
+        "data": {
+          "password": "Passwort"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Keine Verbindung zu SpyPoint. Versuche es später noch einmal.",
+      "invalid_auth": "E-Mail-Adresse oder Passwort ist falsch.",
+      "no_cameras": "In diesem SpyPoint-Konto wurde keine Kamera gefunden. Kameras, die andere mit dir teilen, werden nicht unterstützt."
+    },
+    "abort": {
+      "already_configured": "Dieses SpyPoint-Konto ist bereits eingerichtet.",
+      "reauth_successful": "Erneute Anmeldung erfolgreich."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Foto-Einstellungen",
+        "data": {
+          "photo_count": "Anzahl der Fotos pro Kamera",
+          "scan_interval": "Nach neuen Fotos suchen alle"
+        }
+      }
+    }
+  },
+  "entity": {
+    "image": {
+      "latest_photo": {
+        "name": "Neuestes Foto"
+      },
+      "photo": {
+        "name": "Foto {number}"
+      }
+    }
+  }
+}

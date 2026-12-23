@@ -1,0 +1,67 @@
+# The dashboard view from the screenshot, for the SpyPoint Photos integration.
+#
+# Create a new view (type "Sections"), open its three-dot menu -> "Edit in YAML"
+# and paste this. Replace the entity IDs with yours: Settings -> Devices &
+# services -> SpyPoint Photos -> Entities. They depend on your camera's name and
+# language (German: image.CAMERA_neuestes_foto, image.CAMERA_foto_2, ...).
+
+type: sections
+path: spypoint
+title: SpyPoint
+icon: mdi:pine-tree
+sections:
+  - type: grid
+    cards:
+      - type: heading
+        heading: SpyPoint
+        icon: mdi:pine-tree
+        heading_style: title
+      - type: picture-entity
+        entity: image.YOUR_CAMERA_latest_photo
+        show_state: false
+        show_name: false
+        grid_options:
+          columns: 12
+          rows: 7
+      - type: picture-entity
+        entity: image.YOUR_CAMERA_photo_2
+        show_state: false
+        show_name: false
+        grid_options:
+          columns: 4
+          rows: 5
+      - type: picture-entity
+        entity: image.YOUR_CAMERA_photo_3
+        show_state: false
+        show_name: false
+        grid_options:
+          columns: 4
+          rows: 5
+      - type: picture-entity
+        entity: image.YOUR_CAMERA_photo_4
+        show_state: false
+        show_name: false
+        grid_options:
+          columns: 4
+          rows: 5
+      - type: picture-entity
+        entity: image.YOUR_CAMERA_photo_5
+        show_state: false
+        show_name: false
+        grid_options:
+          columns: 4
+          rows: 5
+      - type: picture-entity
+        entity: image.YOUR_CAMERA_photo_6
+        show_state: false
+        show_name: false
+        grid_options:
+          columns: 4
+          rows: 5
+      - type: picture-entity
+        entity: image.YOUR_CAMERA_photo_7
+        show_state: false
+        show_name: false
+        grid_options:
+          columns: 4
+          rows: 5
